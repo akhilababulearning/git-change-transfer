@@ -6,6 +6,19 @@ A VS Code extension to preview and selectively apply a commit range from a remot
 
 Install **Git Change Transfer** from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=akhilababulearning.git-change-transfer), or run `ext install akhilababulearning.git-change-transfer` in the VS Code Command Palette.
 
+## Usage
+
+1. Open the target local Git repository in VS Code.
+2. Open the Command Palette with **Ctrl+Shift+P** (Windows/Linux) or **Cmd+Shift+P** (macOS).
+3. Run **Git Change Transfer: Preview and Apply**.
+4. Select the source remote and branch.
+5. Enter the first and last commit IDs for the range.
+6. Review the generated file list and framework comparison.
+7. Select the files you want to apply.
+8. Review the diff, then confirm the apply operation.
+
+The start commit is inclusive. Git must be installed and available on `PATH`, and the target repository must have a clean working tree.
+
 ## Try it locally
 
 1. Open this folder in VS Code.
