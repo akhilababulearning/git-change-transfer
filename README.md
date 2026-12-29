@@ -2,6 +2,12 @@
 
 A VS Code extension to preview and selectively apply a commit range from a remote branch to the current local branch.
 
+## Purpose
+
+Git Change Transfer helps move selected changes from a remote Git branch into your current local branch without cherry-picking entire commits or switching branches. It fetches the source branch, previews the net changes across a commit range, lets you choose individual files, compares framework versions, and applies only the selected files to your existing working tree.
+
+Use it when you need to transfer a feature, fix, or set of changes from one repository branch while keeping control over exactly which files are included.
+
 ## Install
 
 Install **Git Change Transfer** from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=akhilababulearning.git-change-transfer), or run `ext install akhilababulearning.git-change-transfer` in the VS Code Command Palette.
