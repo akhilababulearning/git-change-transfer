@@ -8,6 +8,19 @@ Git Change Transfer helps move selected changes from a remote Git branch into yo
 
 Use it when you need to transfer a feature, fix, or set of changes from one repository branch while keeping control over exactly which files are included.
 
+### Condensing development commits into one feature commit
+
+During development, work may be spread across multiple commits. To prepare one clean feature commit for another branch:
+
+1. Create and check out a new feature branch in the target repository.
+2. Fetch the source branch containing the development commits.
+3. Select the first and last commits of the development range.
+4. Preview the combined net changes and select the files to transfer.
+5. Apply the changes to the feature branch; the extension leaves the result unstaged.
+6. Review the changes, then create one commit on the feature branch.
+
+The extension does not create or replay commits. It applies the net diff of the selected commit range, allowing you to commit the transferred work once when ready.
+
 ## Install
 
 Install **Git Change Transfer** from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=akhilababulearning.git-change-transfer), or run `ext install akhilababulearning.git-change-transfer` in the VS Code Command Palette.
