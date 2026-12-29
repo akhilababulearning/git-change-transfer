@@ -1,2 +1,38 @@
-# git-change-transfer
-VS Code extension to preview and selectively apply a commit range from a remote Git branch to your current branch, with framework-difference warnings. Never commits or pushes.
+# Git Change Transfer
+
+A VS Code extension to preview and selectively apply a commit range from a remote branch to the current local branch.
+
+## Try it locally
+
+1. Open this folder in VS Code.
+2. Press **F5** to launch the Extension Development Host.
+3. In the new window, open the target Git repository as a trusted workspace.
+4. Run **Git Change Transfer: Preview and Apply** from the Command Palette.
+5. Choose the remote and branch, confirm the fetch, and enter the first and last commit IDs.
+6. Select files, review the diff, and optionally confirm applying it.
+
+Git must be installed and available on `PATH`. Remote access uses the user's existing Git configuration and credential helper. No credentials or repository contents are sent to any service by the extension itself; Git contacts the chosen remote to list and fetch its branch.
+
+## Safety and limitations
+
+- The target must be an existing branch with a clean index and worktree, including untracked files. The extension never stashes, switches branches, commits, or pushes.
+- Fetch updates the selected remote-tracking ref. Non-fast-forward updates fail rather than being forced.
+- The start commit is **inclusive**, and both commits must be in the source branch's ancestry. The initial commit cannot be first; for a merge commit, the changes it brought into its first parent are used.
+- The preview is a **net diff** from the first commit's parent to the last commit. It is not a cherry-pick or a replay of individual commits. Merge histories may include additional changes. Source commit authors are shown in the preview.
+- File selection is per file, not per hunk. Renames appear as an addition and deletion; select both when needed. Dependencies between files are not determined automatically. Submodule changes are unsupported.
+- The framework comparison is a best-effort comparison of target-framework tags in project/props/targets files and the SDK version in `global.json`. MSBuild conditions, imported properties, package compatibility, and runtime behavior are not evaluated. Project files can be excluded or individually selected; versions are **not** automatically adapted.
+- Applying checks that the target branch, commit, and clean worktree have not changed, then runs `git apply --check` before `git apply`. If that fails, you can opt in to a 3-way merge that leaves conflict markers for you to resolve (conflicted files remain unmerged in Source Control; other changes stay unstaged). Selected files missing from your branch can be skipped.
+- Errors and results appear as popups. Full Git messages are in the **Git Change Transfer** output channel.
+- The preview can contain source code or secrets present in the selected changes. Review it carefully, especially before sharing or publishing. The extension does not scan for secrets.
+- The extension does not run builds or tests. Review the resulting changes and run appropriate validation manually.
+
+## Development
+
+Node.js and Git are required. No runtime npm packages are needed.
+
+```powershell
+npm run check
+npm test
+```
+
+Before publishing, choose a license, set a unique `publisher` in `package.json`, configure a repository URL, and review the code and documentation for private information. Do not publish company code, internal URLs, or credentials without authorization.
