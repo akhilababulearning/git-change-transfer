@@ -3,7 +3,16 @@
   "displayName": "Git Change Transfer",
   "description": "Preview and selectively apply changes between Git branches.",
   "version": "0.1.0",
-  "private": true,
+  "publisher": "akhilababulearning",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/akhilababulearning/git-change-transfer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/akhilababulearning/git-change-transfer/issues"
+  },
+  "homepage": "https://github.com/akhilababulearning/git-change-transfer#readme",
   "engines": {
     "vscode": "^1.85.0"
   },
