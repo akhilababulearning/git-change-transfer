@@ -2,6 +2,10 @@
 
 A VS Code extension to preview and selectively apply a commit range from a remote branch to the current local branch.
 
+## Install
+
+Install **Git Change Transfer** from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=akhilababulearning.git-change-transfer), or run `ext install akhilababulearning.git-change-transfer` in the VS Code Command Palette.
+
 ## Try it locally
 
 1. Open this folder in VS Code.
@@ -35,4 +39,4 @@ npm run check
 npm test
 ```
 
-Before publishing, choose a license, set a unique `publisher` in `package.json`, configure a repository URL, and review the code and documentation for private information. Do not publish company code, internal URLs, or credentials without authorization.
+To publish a new version, update `version` in `package.json` and run the **Publish VS Code extension** workflow from the repository's Actions tab. The workflow requires the `VSCE_PAT` repository secret with Marketplace **Manage** permission.
