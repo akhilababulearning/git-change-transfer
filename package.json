@@ -3,7 +3,7 @@
   "displayName": "Git Change Transfer",
   "description": "Preview and selectively apply changes between Git branches.",
   "version": "0.1.1",
-  "publisher": "akhilababulearning",
+  "publisher": "akhilababu",
   "license": "MIT",
   "repository": {
     "type": "git",

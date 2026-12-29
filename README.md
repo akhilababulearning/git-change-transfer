@@ -23,7 +23,7 @@ The extension does not create or replay commits. It applies the net diff of the 
 
 ## Install
 
-Install **Git Change Transfer** from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=akhilababulearning.git-change-transfer), or run `ext install akhilababulearning.git-change-transfer` in the VS Code Command Palette.
+Install **Git Change Transfer** from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=akhilababu.git-change-transfer), or run `ext install akhilababu.git-change-transfer` in the VS Code Command Palette.
 
 ## Usage
 
